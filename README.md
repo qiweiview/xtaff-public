@@ -9,7 +9,7 @@
 - Privacy: https://www.xtaff.com.cn/browser-privacy.html
 - Machine-readable summary: https://www.xtaff.com.cn/llms.txt
 
-Current release: **0.7.3** (2026-11-20). Requires desktop Chrome 125+ and Node.js 22+. **macOS has been tested; Linux and Windows have not yet been verified.**
+Current release: **0.8.2** (2026-12-16). Requires desktop Chrome 125+ and Node.js 22+. **macOS has been tested; Linux and Windows have not yet been verified.**
 
 ## The problem it solves
 
@@ -30,7 +30,7 @@ Xtaff Browser takes the fourth route. An MV3 extension executes inside the Chrom
 |---|---|---|
 | `Xtaff Browser` (extension) | Your Chrome | Executes actions in a tab group it owns, asks you to approve each site, shows a stop control |
 | Native host (`xtaff-browser-host`) | Your machine | Connects extension and MCP server over native messaging |
-| MCP server (`xtaff-browser-mcp`) | Your machine | Exposes 41 browser tools to the agent, over stdio or HTTP |
+| MCP server (`xtaff-browser-mcp`) | Your machine | Exposes 42 browser tools to the agent, over stdio or HTTP |
 
 ## What it adds beyond a plain browser bridge
 
@@ -40,7 +40,7 @@ Xtaff Browser takes the fourth route. An MV3 extension executes inside the Chrom
 - **Saved sessions.** Capture the cookies and localStorage of a signed-in tab as a named profile, switch accounts by applying one, and keep the model context free of credentials.
 - **Remote use.** Run the MCP server in HTTP mode behind your own tunnel to drive a browser on another machine (for example, the always-on computer at the office from home). HTTP mode has no TLS of its own and is meant for loopback or a tunnel.
 
-The 41 tools also include batched steps (up to 50), a restricted scripting tool for loops and branches, console/network inspection with redacted bodies, screenshots with password masking, file upload (up to 10 MB) and download capture, and explicit human takeover (`human_required` with `reason`, `origin`, `tabId`, `suggestedAction`).
+The 42 tools also include batched steps (up to 50), a restricted scripting tool for loops and branches, console/network inspection with redacted bodies, screenshots with password masking, file upload (up to 10 MB) and download capture, and explicit human takeover (`human_required` with `reason`, `origin`, `tabId`, `suggestedAction`).
 
 ## Install
 
@@ -91,7 +91,7 @@ The extension and host source lives in a private repository; the published packa
 - 产品页：https://www.xtaff.com.cn/browser.html ｜ 安装说明：https://www.xtaff.com.cn/browser-install.html
 - 商店：https://chromewebstore.google.com/detail/ojklapkgpijghmlifajbmldghnhmejfh
 - npm：https://www.npmjs.com/package/@xtaff/browser-mcp
-- 当前版本 0.7.3（2026-11-20）；需要桌面版 Chrome 125+、Node.js 22+；**仅 macOS 已验证，Linux / Windows 尚未验证**。
+- 当前版本 0.8.2（2026-12-16）；需要桌面版 Chrome 125+、Node.js 22+；**仅 macOS 已验证，Linux / Windows 尚未验证**。
 
 它和另外三条路线的区别：Playwright 类方案另起一个干净浏览器，登录态要重来；CDP 附加受 Chrome 136 起「默认 profile 不允许调试端口」限制；云端浏览器把页面送出本机、也进不了内网。Xtaff 走扩展路线：动作在你自己的 Chrome 里执行，扩展不连 Xtaff 服务。
 
