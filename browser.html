@@ -137,8 +137,8 @@
   <p class="note">Desktop Chrome 125+ and Node.js 22+. macOS has been tested; Linux and Windows have not yet been verified.</p>
 
   <dl class="glance">
-    <dt>Current release</dt><dd>0.7.3 (2026-11-20)</dd>
-    <dt>Tools exposed</dt><dd>41</dd>
+    <dt>Current release</dt><dd>0.8.2 (2026-12-16)</dd>
+    <dt>Tools exposed</dt><dd>42</dd>
     <dt>Transport</dt><dd>stdio, or HTTP mode for remote use</dd>
     <dt>Runs in</dt><dd>Your Chrome, through an MV3 extension and a native host</dd>
     <dt>Cloud relay</dt><dd>None — the extension does not connect to a Xtaff service</dd>
@@ -160,7 +160,7 @@
   <ol>
     <li><strong>The extension executes.</strong> It runs inside your Chrome, owns a tab group, and performs clicks, typing, navigation and reads only after the origin is approved.</li>
     <li><strong>The host connects.</strong> A small native host on your machine bridges the extension to the MCP server over native messaging. It is registered once with <code>xtaff-browser-host</code>.</li>
-    <li><strong>The server exposes tools.</strong> <code>xtaff-browser-mcp</code> gives the agent 41 tools over stdio or HTTP, and returns screenshots, page structure, network records and script results.</li>
+    <li><strong>The server exposes tools.</strong> <code>xtaff-browser-mcp</code> gives the agent 42 tools over stdio or HTTP, and returns screenshots, page structure, network records and script results.</li>
   </ol>
 
   <h2>What it adds beyond a plain bridge</h2>
@@ -174,7 +174,10 @@
   <p>Capture the cookies and localStorage of a signed-in tab as a named profile, then apply it to switch accounts. Credentials stay in the session store; the model context only sees the profile name and the resulting page.</p>
   <h3>Remote use over HTTP and a tunnel</h3>
   <p>Run the server in HTTP mode behind your own tunnel to drive a browser on another machine — for example, the always-on office computer from home. HTTP mode has no TLS of its own and is meant for loopback or a tunnel, never a public port.</p>
-  <p>Also in the 41 tools: batched steps (up to 50), a restricted scripting tool for loops and branches, console and network inspection with redacted bodies, screenshots with password masking, file upload up to 10 MB and download capture, and explicit human takeover with <code>human_required</code>.</p>
+  <p>Also in the 42 tools: batched steps (up to 50), a restricted scripting tool for loops and branches, console and network inspection with redacted bodies, screenshots with password masking, file upload up to 10 MB and download capture, and explicit human takeover with <code>human_required</code>.</p>
+
+  <h3>New in 0.8.2</h3>
+  <p>Text input checks that the intended field is still focused before typing, so a page that moves focus is less likely to have the wrong field overwritten. Batches stop when a navigation has not settled or a page dialog opens, instead of carrying on. Tabs in Xtaff groups that sit idle for more than 48 hours are closed automatically; pinned tabs, tabs playing audio and tabs outside the groups are left alone.</p>
 
   <h2>Boundaries — what it does not do</h2>
   <ul>
@@ -227,6 +230,7 @@
       <li><strong>站点 Playbook</strong>：Agent 可保存站点经验供本机所有 Agent 检索；你也可以在弹窗里示教录制（仅 HTTP/HTTPS，最多 20 步，不记录输入文字和敏感字段值），编辑后再发布。</li>
       <li><strong>会话存档</strong>：把已登录标签页的 Cookies 与 LocalStorage 存成具名档案，用来切换账号；凭据不进模型上下文。</li>
       <li><strong>跨机使用</strong>：MCP 支持 HTTP 模式，配合你自己的隧道，用家里的 Agent 操作公司常开电脑上的浏览器。HTTP 本身不加密，只走回环或隧道。</li>
+      <li><strong>0.8.2 更新：</strong>打字前先核对输入框，减少填错位置；页面跳转没落定或弹出对话框时，批处理会停下；Xtaff 标签组里闲置超过 48 小时的标签自动关闭，钉住的、正在播放音频的和组外的标签不受影响。</li>
     </ul>
     <h3>边界</h3>
     <p>不是 CI 并行自动化工具（那边用 Playwright）；不做云端中转，也没有托管浏览器；仅桌面版 Chrome，不支持 Firefox / Safari / 安卓版 Chrome；登录、验证码、MFA、支付等仍由你本人完成；Agent 读到的内容会由它自己的 MCP 客户端发往所配置的模型服务。</p>

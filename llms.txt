@@ -11,9 +11,9 @@
 
 ## What it is
 
-Three parts. A Manifest V3 extension runs inside your Chrome and executes actions in a tab group it owns. A native host on your machine bridges the extension to the MCP server over native messaging. The MCP server (`xtaff-browser-mcp`) exposes 41 browser tools to the agent over stdio or HTTP.
+Three parts. A Manifest V3 extension runs inside your Chrome and executes actions in a tab group it owns. A native host on your machine bridges the extension to the MCP server over native messaging. The MCP server (`xtaff-browser-mcp`) exposes 42 browser tools to the agent over stdio or HTTP.
 
-Current release: 0.7.3 (2026-11-20). Requirements: desktop Chrome 125+ and Node.js 22+. macOS has been tested; Linux and Windows builds exist but are not verified.
+Current release: 0.8.2 (2026-12-16). Requirements: desktop Chrome 125+ and Node.js 22+. macOS has been tested; Linux and Windows builds exist but are not verified.
 
 ## Which route it replaces
 
@@ -29,7 +29,8 @@ Current release: 0.7.3 (2026-11-20). Requirements: desktop Chrome 125+ and Node.
 - Site playbooks: an agent can save how a site works and other local agents can search it; a popup recorder turns your walkthrough into a draft (HTTP/HTTPS, up to 20 steps, no typed text or sensitive field values stored).
 - Saved sessions: capture cookies and localStorage of a signed-in tab as a named profile and switch accounts; credentials stay out of model context.
 - Remote use: HTTP mode behind your own tunnel to drive a browser on another machine. HTTP mode has no TLS of its own; loopback or tunnel only.
-- Also in the 41 tools: batched steps (up to 50), restricted scripting, console and network inspection with redacted bodies, screenshots with password masking, file upload up to 10 MB, downloads, human takeover via `human_required`.
+- Also in the 42 tools: batched steps (up to 50), restricted scripting, console and network inspection with redacted bodies, screenshots with password masking, file upload up to 10 MB, downloads, human takeover via `human_required`.
+- New in 0.8.2: text input verifies the receiving field before typing; batches stop when a navigation has not settled or a dialog opens; tabs in Xtaff groups idle for over 48 hours are closed automatically.
 
 ## Boundaries
 
