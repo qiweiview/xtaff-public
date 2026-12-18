@@ -19,8 +19,8 @@
     <main><article class="card">
       <p><a href="./">Xtaff home</a> / Xtaff Browser</p>
       <h1>Xtaff Browser Privacy Policy</h1>
-      <p class="muted">Last updated: 2026-12-16 · Operated by 熙宇科技</p>
-      <p>Xtaff Browser is a Chrome extension that connects a local AI assistant to a browser through a local MCP host. This policy applies to the extension, not the separate <a href="privacy.html">Xtaff Gmail connector</a>.</p>
+      <p class="muted">Last updated: 2026-12-18 · Operated by 熙宇科技</p>
+      <p>Xtaff Browser is a Chrome extension that connects a local AI assistant to a browser through a local MCP host. An optional, off-by-default desktop control feature runs in companion software on the same computer. This policy applies to the extension and that local companion software, not the separate <a href="privacy.html">Xtaff Gmail connector</a>.</p>
 
       <h2>Data processed and why</h2>
       <p>To carry out the user's browser tasks, the extension can process tab identifiers, URLs and origins; page text, structure, form information and screenshots; and diagnostic information such as console messages, network paths or statuses, and dialogs. Pages may contain personal or sensitive information. The extension can also interact with websites and handle files when the assistant requests those actions.</p>
@@ -36,6 +36,15 @@
       <p>Once an hour the extension checks tabs in Xtaff tab groups and closes those unused for more than 48 hours. It keeps a local record of the last 20 checks, including the titles and site origins of the tabs it closed, but not their full addresses. This record is not sent to the assistant.</p>
       <p>Users can revoke approved sites, disable full authorization, change password-input screenshot masking, stop or resume control in the extension popup, and remove a tab from the Xtaff group. Users can review, publish drafts, copy or delete playbooks, and delete saved site sessions, through the extension options page. Removing the extension clears its local extension storage.</p>
 
+      <h2>Optional desktop control and PDF files (version 0.9.1 and later)</h2>
+      <p>Versions before 0.9.1 do not include the features in this section.</p>
+      <p>Desktop control lets the assistant complete browser steps that happen outside a web page, such as using the Chrome toolbar, an extension popup, or a Save or Open dialog. It is off by default and can operate only Chrome. Browsing, forms and ordinary downloads do not need it. On macOS it needs the Accessibility permission, and screen recording if window images are used. You grant these permissions yourself in system settings.</p>
+      <p>If you allow the assistant to operate Chrome windows, the companion software can read window titles, interface text and control values, capture window images, click, type or paste, and select a local file in an Open dialog for a task you requested. <strong>This covers whole Chrome windows, including the titles of tabs and the visible content of pages you did not approve in the extension.</strong> If you only set a download folder or allow specific extensions, access is limited to the related dialogs, popups and toolbar. To find Chrome, the companion software reads the list of running apps on your computer; other apps are not returned to the assistant. On Windows, capturing an extension popup may briefly capture the screen it is on, and only the popup area is kept.</p>
+      <p>If the extension is disconnected, the assistant can open its page in Chrome's extension settings, read whether it is on, and reload it. The assistant is required to ask you before turning on an extension that was switched off.</p>
+      <p>The masking used for webpage screenshots does not apply to desktop window images, which may contain private information. Results are returned to the assistant you connected, and to a remote client only if you separately enable and authorize remote desktop access. The assistant may store them or send them to a model provider under its own settings. Pasting uses the system clipboard: on macOS the companion software tries to restore the previous contents afterwards, which may not always succeed; on Windows the pasted content stays on the clipboard.</p>
+      <p>Desktop settings are stored on your computer, by default in <code>~/.xtaff-browser/computer.json</code>, and the emergency-stop state in <code>~/.xtaff-browser/computer-arbiter/</code>. If the settings file becomes unreadable or invalid, the last valid settings may stay in effect until it is repaired or reset. You can use the desktop emergency stop, turn off access to Chrome windows or the whole feature, and revoke permissions in system settings. These controls are separate from site approvals in the extension. Removing the extension or the companion package does not delete these files or revoke system permissions.</p>
+      <p>When the assistant saves a page as a PDF, the file is kept in a temporary folder under <code>~/.xtaff-browser/uploads/</code> and its path is returned to the assistant. Temporary files expire after about 15 minutes; files left behind when the software exits unexpectedly are removed the next time it starts. This feature does not need desktop control.</p>
+
       <h2>Sensitive information</h2>
       <p>The extension attempts to identify and redact sensitive fields, and masks recognized sensitive fields in screenshots by default. Users can disable screenshot masking for password inputs; doing so may expose their displayed contents in screenshots returned to the assistant. Detected one-time-code and card fields remain masked. If configured screenshot masking cannot be applied, capture is refused. These protections are not comprehensive: secrets displayed as ordinary text or in unrecognized fields may still appear in page data, diagnostics, or screenshots. Review what the assistant can access before approving a site.</p>
 
@@ -44,8 +53,8 @@
       <hr />
       <div lang="zh-CN">
         <h1>Xtaff Browser 隐私政策</h1>
-        <p class="muted">更新日期：2026-12-16 · 运营方：熙宇科技</p>
-        <p>Xtaff Browser 是通过本机 MCP 宿主连接 AI 助手与 Chrome 的浏览器扩展。本政策适用于该扩展；<a href="privacy.html">Gmail 连接器隐私政策</a>另行说明。</p>
+        <p class="muted">更新日期：2026-12-18 · 运营方：熙宇科技</p>
+        <p>Xtaff Browser 是通过本机 MCP 宿主连接 AI 助手与 Chrome 的浏览器扩展。可选的桌面控制功能由同一台电脑上的配套软件提供，默认关闭。本政策适用于该扩展和这些本机配套软件；<a href="privacy.html">Gmail 连接器隐私政策</a>另行说明。</p>
         <h2>处理的数据和用途</h2>
         <p>为执行用户提出的浏览器任务，扩展可能处理标签标识、网址和来源，网页文字、结构、表单信息及截图，以及控制台消息、网络路径或状态和弹窗等诊断信息。网页可能包含个人或敏感信息。助手请求时，扩展也可以操作网页或处理文件。</p>
         <p>扩展只控制在 Xtaff 标签组中创建或由用户明确放入该组的标签。默认逐站获取用户授权；用户也可以开启组内符合条件网站的全授权。跨域页面框架受所选授权模式约束。</p>
@@ -57,6 +66,15 @@
         <p>助手按用户要求保存站点会话时，扩展会把该站点及相关登录域名的 Cookie 和网页本地存储保存在 Chrome 中，以便之后恢复登录。会话处于使用状态时，相关域名后续的 Cookie 变化会合并进去。这些凭据不会出现在工具返回结果中。为匹配受控标签中开始的下载，扩展还会查看近期的 Chrome 下载记录，并把匹配到的文件路径返回给本机宿主。</p>
         <p>扩展每小时检查一次 Xtaff 标签组中的标签，并关闭超过 48 小时未使用的标签。扩展在本机保留最近 20 次检查的记录，其中包括被关闭标签的标题和站点来源，不包括完整网址。该记录不会发送给助手。</p>
         <p>用户可在扩展弹窗撤销站点授权、关闭全授权、调整密码输入框的截图遮罩、停止或恢复控制，也可以将标签移出 Xtaff 组。用户可在扩展选项页查看、发布草稿、复制或删除站点秘籍，也可以删除已保存的站点会话。移除扩展会清除扩展的本地存储。</p>
+        <h2>可选桌面控制与 PDF 文件（0.9.1 及以上版本）</h2>
+        <p>0.9.1 之前的版本不包含本节所述功能。</p>
+        <p>桌面控制让助手完成网页以外的浏览器操作，例如使用 Chrome 工具栏、插件弹窗，以及「另存为」「打开」对话框。该功能默认关闭，并且只能操作 Chrome。网页浏览、填表和一般下载不需要它。在 macOS 上，它需要辅助功能权限；使用窗口截图时还需要录屏权限。这些权限由你本人在系统设置中授予。</p>
+        <p>如果你允许助手操作 Chrome 窗口，配套软件可以按你请求的任务读取窗口标题、界面文字和控件内容，截取窗口图像，点击、输入或粘贴，以及在「打开」对话框中选择本机文件。<strong>范围是整个 Chrome 窗口，包括你没有在扩展中授权的标签页的标题和当前可见内容。</strong>如果只设置了下载目录或允许了特定插件，则仅限于相关的对话框、弹窗和工具栏。为找到 Chrome，配套软件会在本机读取正在运行的应用列表，其他应用不会返回给助手。在 Windows 上截取插件弹窗时，可能会短暂截取弹窗所在的屏幕，只保留弹窗区域。</p>
+        <p>扩展失去连接时，助手可以打开它在 Chrome 扩展设置中的页面，读取是否开启，并重新加载。扩展被关闭时，助手须先征得你的同意才能重新开启。</p>
+        <p>网页截图的遮罩规则不适用于桌面窗口截图，其中可能包含隐私信息。结果会返回给你连接的助手；只有你另行启用并授权远程桌面访问时，才会返回给远程客户端。助手可能按自身设置保存结果或发送给模型服务。粘贴会使用系统剪贴板：在 macOS 上，配套软件会尝试在粘贴后恢复原来的内容，但不一定成功；在 Windows 上，粘贴的内容会留在剪贴板中。</p>
+        <p>桌面设置保存在你的电脑上，默认位于 <code>~/.xtaff-browser/computer.json</code>，急停状态位于 <code>~/.xtaff-browser/computer-arbiter/</code>。设置文件无法读取或内容无效时，可能继续沿用上一次有效的设置，直到修复或重置。你可以急停桌面操作，关闭对 Chrome 窗口的访问或整个功能，并在系统设置中撤销权限。这些控制与扩展中的网站授权相互独立。移除扩展或配套软件包不会删除这些文件，也不会撤销系统权限。</p>
+        <p>助手把网页存为 PDF 时，文件保存在 <code>~/.xtaff-browser/uploads/</code> 下的临时目录，并把路径返回给助手。临时文件约 15 分钟后过期；软件异常退出时留下的文件会在下次启动时清理。该功能不需要桌面控制。</p>
+
         <h2>敏感信息</h2>
         <p>扩展尝试识别并脱敏敏感字段，默认在截图中遮罩已识别的敏感字段。用户可关闭密码输入框的截图遮罩；关闭后返回给助手的截图可能显示密码框内容。识别出的验证码及银行卡字段仍会遮罩。无法完成所配置的截图遮罩时将拒绝截图。这些保护并不全面：普通文本或未识别字段中的秘密仍可能出现在网页数据、诊断信息或截图中。批准站点前，请留意助手可访问的内容。</p>
         <h2>联系方式</h2>
