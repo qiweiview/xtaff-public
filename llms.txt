@@ -7,13 +7,14 @@
 - Privacy: https://www.xtaff.com.cn/browser-privacy.html
 - Chrome Web Store: https://chromewebstore.google.com/detail/ojklapkgpijghmlifajbmldghnhmejfh
 - npm package: https://www.npmjs.com/package/@xtaff/browser-mcp
+- Windows desktop component (optional): https://www.npmjs.com/package/@xtaff/browser-native-win32-x64
 - Repository: https://github.com/qiweiview/xtaff-public
 
 ## What it is
 
-Three parts. A Manifest V3 extension runs inside your Chrome and executes actions in a tab group it owns. A native host on your machine bridges the extension to the MCP server over native messaging. The MCP server (`xtaff-browser-mcp`) exposes 42 browser tools to the agent over stdio or HTTP.
+Three parts. A Manifest V3 extension runs inside your Chrome and executes actions in a tab group it owns. A native host on your machine bridges the extension to the MCP server over native messaging. The MCP server (`xtaff-browser-mcp`) exposes 50 tools to the agent over stdio or HTTP: 43 for the browser and 7 for optional desktop control.
 
-Current release: 0.8.2 (2026-12-16). Requirements: desktop Chrome 125+ and Node.js 22+. macOS has been tested; Linux and Windows builds exist but are not verified.
+Current release: 0.9.1 (2026-12-18). Requirements: desktop Chrome 125+ and Node.js 22+. macOS and Windows have been tested; Linux builds exist but are not verified.
 
 ## Which route it replaces
 
@@ -29,12 +30,15 @@ Current release: 0.8.2 (2026-12-16). Requirements: desktop Chrome 125+ and Node.
 - Site playbooks: an agent can save how a site works and other local agents can search it; a popup recorder turns your walkthrough into a draft (HTTP/HTTPS, up to 20 steps, no typed text or sensitive field values stored).
 - Saved sessions: capture cookies and localStorage of a signed-in tab as a named profile and switch accounts; credentials stay out of model context.
 - Remote use: HTTP mode behind your own tunnel to drive a browser on another machine. HTTP mode has no TLS of its own; loopback or tunnel only.
-- Also in the 42 tools: batched steps (up to 50), restricted scripting, console and network inspection with redacted bodies, screenshots with password masking, file upload up to 10 MB, downloads, human takeover via `human_required`.
-- New in 0.8.2: text input verifies the receiving field before typing; batches stop when a navigation has not settled or a dialog opens; tabs in Xtaff groups idle for over 48 hours are closed automatically.
+- Page to PDF: save a page as a PDF without the print dialog, up to 20 MB per file; every frame must be approved. Does not need desktop control.
+- Optional desktop control, off by default and limited to Chrome: toolbar, extension popups, Save and Open dialogs, and checking or reloading a disconnected extension. Once allowed to operate Chrome windows, the agent can see whole windows, including titles and visible content of tabs not approved in the extension. Requires macOS 14+ on Apple silicon, or 64-bit Windows 10 build 19041+ with the separate, unsigned npm package `@xtaff/browser-native-win32-x64` at the same version. Not available on Intel Macs or Linux.
+- Also among the tools: batched steps (up to 50), restricted scripting, console and network inspection with redacted bodies, screenshots with password masking, file upload up to 10 MB, downloads, human takeover via `human_required`.
+- New in 0.9.1: page to PDF, optional desktop control, and tested Windows support.
+- Added in 0.8.2: text input verifies the receiving field before typing; batches stop when a navigation has not settled or a dialog opens; tabs in Xtaff groups idle for over 48 hours are closed automatically.
 
 ## Boundaries
 
-Not a CI or parallel automation tool (use Playwright there). No hosted browser or cloud relay. Desktop Chrome only, not Firefox, Safari or Chrome for Android. Sign-in, CAPTCHA, MFA and payments are handed back to the user. What the agent reads is sent by the user's own MCP client to its configured model provider.
+Not a CI or parallel automation tool (use Playwright there). No hosted browser or cloud relay. Not a general desktop agent: desktop control cannot operate apps other than Chrome. Desktop Chrome only, not Firefox, Safari or Chrome for Android. Sign-in, CAPTCHA, MFA and payments are handed back to the user. What the agent reads is sent by the user's own MCP client to its configured model provider.
 
 ## Author
 

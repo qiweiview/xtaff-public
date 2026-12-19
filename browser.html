@@ -48,7 +48,7 @@
     "name": "Xtaff Browser",
     "applicationCategory": "DeveloperApplication",
     "operatingSystem": "macOS, Linux, Windows",
-    "softwareRequirements": "Desktop Chrome 125+ and Node.js 22+",
+    "softwareRequirements": "Desktop Chrome 125+ and Node.js 22+. Optional desktop control needs macOS 14+ on Apple silicon or 64-bit Windows 10 build 19041+.",
     "description": "A Chrome extension and a local MCP host that let AI coding agents work in the Chrome you are already signed in to, under per-site approval. Each MCP connection gets its own tab group; site playbooks and saved sessions are stored locally.",
     "url": "https://www.xtaff.com.cn/browser.html",
     "downloadUrl": "https://chromewebstore.google.com/detail/ojklapkgpijghmlifajbmldghnhmejfh",
@@ -97,7 +97,12 @@
       {
         "@type": "Question",
         "name": "Does it work on Windows or Linux?",
-        "acceptedAnswer": { "@type": "Answer", "text": "Not verified yet. The extension, host and server are built for desktop Chrome on macOS, Windows and Linux, but only macOS has been tested so far." }
+        "acceptedAnswer": { "@type": "Answer", "text": "Windows has been tested. Optional desktop control on Windows needs a separate npm package. Linux builds exist but have not been verified, and desktop control is not available there." }
+      },
+      {
+        "@type": "Question",
+        "name": "Can it control other apps on my computer?",
+        "acceptedAnswer": { "@type": "Answer", "text": "No. Desktop control is optional, off by default, and can operate only Chrome: its toolbar, extension popups, and Save and Open dialogs." }
       },
       {
         "@type": "Question",
@@ -117,7 +122,12 @@
       {
         "@type": "Question",
         "name": "支持 Windows 和 Linux 吗？",
-        "acceptedAnswer": { "@type": "Answer", "text": "尚未验证。扩展、宿主和服务端按 macOS / Windows / Linux 桌面版 Chrome 设计，目前只实测了 macOS。" }
+        "acceptedAnswer": { "@type": "Answer", "text": "Windows 已实测，可选的桌面控制需要另装一个 npm 组件。Linux 有对应版本但尚未验证，也不支持桌面控制。" }
+      },
+      {
+        "@type": "Question",
+        "name": "它能控制电脑上的其他应用吗？",
+        "acceptedAnswer": { "@type": "Answer", "text": "不能。桌面控制是可选功能，默认关闭，只能操作 Chrome：工具栏、插件弹窗，以及「另存为」「打开」对话框。" }
       }
     ]
   }
@@ -134,11 +144,11 @@
     <a class="button ghost" href="browser-install.html">Install the local host</a>
     <a class="button ghost" href="https://www.npmjs.com/package/@xtaff/browser-mcp">npm package</a>
   </div>
-  <p class="note">Desktop Chrome 125+ and Node.js 22+. macOS has been tested; Linux and Windows have not yet been verified.</p>
+  <p class="note">Desktop Chrome 125+ and Node.js 22+. macOS and Windows have been tested; Linux has not yet been verified.</p>
 
   <dl class="glance">
-    <dt>Current release</dt><dd>0.8.2 (2026-12-16)</dd>
-    <dt>Tools exposed</dt><dd>42</dd>
+    <dt>Current release</dt><dd>0.9.1 (2026-12-18)</dd>
+    <dt>Tools exposed</dt><dd>50 — 43 for the browser, 7 for optional desktop control</dd>
     <dt>Transport</dt><dd>stdio, or HTTP mode for remote use</dd>
     <dt>Runs in</dt><dd>Your Chrome, through an MV3 extension and a native host</dd>
     <dt>Cloud relay</dt><dd>None — the extension does not connect to a Xtaff service</dd>
@@ -160,7 +170,7 @@
   <ol>
     <li><strong>The extension executes.</strong> It runs inside your Chrome, owns a tab group, and performs clicks, typing, navigation and reads only after the origin is approved.</li>
     <li><strong>The host connects.</strong> A small native host on your machine bridges the extension to the MCP server over native messaging. It is registered once with <code>xtaff-browser-host</code>.</li>
-    <li><strong>The server exposes tools.</strong> <code>xtaff-browser-mcp</code> gives the agent 42 tools over stdio or HTTP, and returns screenshots, page structure, network records and script results.</li>
+    <li><strong>The server exposes tools.</strong> <code>xtaff-browser-mcp</code> gives the agent 50 tools over stdio or HTTP, and returns screenshots, page structure, network records and script results.</li>
   </ol>
 
   <h2>What it adds beyond a plain bridge</h2>
@@ -174,9 +184,18 @@
   <p>Capture the cookies and localStorage of a signed-in tab as a named profile, then apply it to switch accounts. Credentials stay in the session store; the model context only sees the profile name and the resulting page.</p>
   <h3>Remote use over HTTP and a tunnel</h3>
   <p>Run the server in HTTP mode behind your own tunnel to drive a browser on another machine — for example, the always-on office computer from home. HTTP mode has no TLS of its own and is meant for loopback or a tunnel, never a public port.</p>
-  <p>Also in the 42 tools: batched steps (up to 50), a restricted scripting tool for loops and branches, console and network inspection with redacted bodies, screenshots with password masking, file upload up to 10 MB and download capture, and explicit human takeover with <code>human_required</code>.</p>
+  <h3>Save a page as PDF</h3>
+  <p>The agent can save a page as a PDF directly, without the print dialog, and choose orientation, paper size, margins, scale and page range. Each file is limited to 20 MB, and every frame in the page must be approved first. Desktop control is not needed.</p>
+  <h3>Optional desktop control, for Chrome only</h3>
+  <p>Some browser steps happen outside the page: the Chrome toolbar, an extension popup, a Save or Open dialog. Desktop control lets the agent complete them. It is off by default and cannot operate any other app. If the extension loses its connection, the agent can also check it and reload it, and is told to ask you before turning on an extension that was switched off.</p>
+  <p>Once you allow the agent to operate Chrome windows, it can see the whole window, including the titles of tabs and the visible content of pages you did not approve. If you only need downloads saved automatically, set a download folder instead. It needs macOS 14+ on Apple silicon, or Windows 10 (build 19041) or later, 64-bit with a separate component. See the <a href="browser-install.html#desktop-control">setup steps</a>.</p>
+  <p>Also among the tools: batched steps (up to 50), a restricted scripting tool for loops and branches, console and network inspection with redacted bodies, screenshots with password masking, file upload up to 10 MB and download capture, and explicit human takeover with <code>human_required</code>.</p>
 
-  <h3>New in 0.8.2</h3>
+  <h3>New in 0.9.1</h3>
+  <p>Page-to-PDF and optional desktop control, both described above. Windows is now tested, with its desktop component published as a separate package. Update the extension and the npm package together.</p>
+  <p>Known limits: on Windows, choosing a file in an Open dialog failed repeatedly once after the agent had reconnected the extension; restarting the MCP client fixed it, and the cause is not known. On macOS, granting permissions for the first time on a brand-new user account has not been tested.</p>
+
+  <h3>Added in 0.8.2</h3>
   <p>Text input checks that the intended field is still focused before typing, so a page that moves focus is less likely to have the wrong field overwritten. Batches stop when a navigation has not settled or a page dialog opens, instead of carrying on. Tabs in Xtaff groups that sit idle for more than 48 hours are closed automatically; pinned tabs, tabs playing audio and tabs outside the groups are left alone.</p>
 
   <h2>Boundaries — what it does not do</h2>
@@ -184,6 +203,7 @@
     <li><strong>Not a CI or parallel automation tool.</strong> It drives the browser you use; for clean repeatable runs in CI, use Playwright.</li>
     <li><strong>No hosted or cloud browser.</strong> Remote use needs your own tunnel, and HTTP mode is unencrypted.</li>
     <li><strong>Desktop Chrome only.</strong> Not Firefox, Safari or Chrome for Android.</li>
+    <li><strong>Not a general desktop agent.</strong> Desktop control works on Chrome and nothing else.</li>
     <li><strong>Human steps stay human.</strong> Sign-in, CAPTCHA, MFA and payments are handed back to you.</li>
     <li><strong>What the agent reads leaves through your client.</strong> Your MCP client sends it to the model provider configured there; that is the client's data path, not Xtaff's.</li>
   </ul>
@@ -201,7 +221,9 @@
     <h3>Which MCP clients are supported?</h3>
     <p>Any client that can run a local stdio server, such as Claude Code, Codex, Cursor or Zed. An HTTP mode is available for clients that connect over HTTP.</p>
     <h3>Does it work on Windows or Linux?</h3>
-    <p>Not verified yet. The extension, host and server are built for desktop Chrome on macOS, Windows and Linux, but only macOS has been tested so far.</p>
+    <p>Windows has been tested. Optional desktop control on Windows needs a separate npm package. Linux builds exist but have not been verified, and desktop control is not available there.</p>
+    <h3>Can it control other apps on my computer?</h3>
+    <p>No. Desktop control is optional, off by default, and can operate only Chrome: its toolbar, extension popups, and Save and Open dialogs.</p>
     <h3>Can it operate an intranet system that needs a login?</h3>
     <p>Yes, as long as the site opens in your Chrome. Sign-in, CAPTCHA and MFA are handed back to you and the agent waits, then continues.</p>
     <h3>How do I uninstall it?</h3>
@@ -230,14 +252,18 @@
       <li><strong>站点 Playbook</strong>：Agent 可保存站点经验供本机所有 Agent 检索；你也可以在弹窗里示教录制（仅 HTTP/HTTPS，最多 20 步，不记录输入文字和敏感字段值），编辑后再发布。</li>
       <li><strong>会话存档</strong>：把已登录标签页的 Cookies 与 LocalStorage 存成具名档案，用来切换账号；凭据不进模型上下文。</li>
       <li><strong>跨机使用</strong>：MCP 支持 HTTP 模式，配合你自己的隧道，用家里的 Agent 操作公司常开电脑上的浏览器。HTTP 本身不加密，只走回环或隧道。</li>
+      <li><strong>网页存为 PDF</strong>：不弹打印框，直接生成文件，可选方向、纸张、页边距、缩放和页码范围。单个文件不超过 20 MB，页面里的所有框架都要先授权。不需要桌面控制。</li>
+      <li><strong>可选的桌面控制，只能操作 Chrome</strong>：默认关闭。用来完成网页以外的浏览器操作，例如工具栏、插件弹窗、「另存为」和「打开」对话框；扩展失联时，Agent 也能检查并重新加载它，扩展若是被关掉的，会要求 Agent 先问你再打开。允许操作 Chrome 窗口后，Agent 能看到整个窗口，包括未授权标签页的标题和当前画面；只想自动保存下载时，设置下载目录即可。需要 Apple 芯片的 macOS 14+，或 64 位 Windows 10（Build 19041）及以上并另装组件。见<a href="browser-install.html#desktop-control-zh">设置步骤</a>。</li>
+      <li><strong>0.9.1 更新：</strong>新增上面两项；Windows 完成实测，桌面控制组件单独发布。扩展和 npm 包要一起更新。已知限制：Windows 上出现过一次，Agent 恢复扩展连接后在「打开」框里选文件连续失败，重启 MCP 客户端后恢复，原因未查明；macOS 上没有实测全新用户的首次授权。</li>
       <li><strong>0.8.2 更新：</strong>打字前先核对输入框，减少填错位置；页面跳转没落定或弹出对话框时，批处理会停下；Xtaff 标签组里闲置超过 48 小时的标签自动关闭，钉住的、正在播放音频的和组外的标签不受影响。</li>
     </ul>
     <h3>边界</h3>
-    <p>不是 CI 并行自动化工具（那边用 Playwright）；不做云端中转，也没有托管浏览器；仅桌面版 Chrome，不支持 Firefox / Safari / 安卓版 Chrome；登录、验证码、MFA、支付等仍由你本人完成；Agent 读到的内容会由它自己的 MCP 客户端发往所配置的模型服务。</p>
+    <p>不是 CI 并行自动化工具（那边用 Playwright）；不做云端中转，也没有托管浏览器；仅桌面版 Chrome，不支持 Firefox / Safari / 安卓版 Chrome；桌面控制只能操作 Chrome，不能操作其他应用；登录、验证码、MFA、支付等仍由你本人完成；Agent 读到的内容会由它自己的 MCP 客户端发往所配置的模型服务。</p>
     <h3>常见问题</h3>
     <p><strong>Xtaff Browser 是什么？</strong><br>Xtaff Browser 是 Chrome 扩展 + 本机 MCP 宿主，让 AI 编程助手在你当前已登录的 Chrome 里操作网页，默认按站点授权，而不是另起一个干净的浏览器。</p>
     <p><strong>和 Playwright MCP、Chrome DevTools MCP 有什么区别？</strong><br>Playwright 类方案另起浏览器、用新 profile，登录态带不过去；CDP 附加受 Chrome 136 起「默认 profile 不允许调试端口」的限制。Xtaff 通过扩展 + 本机宿主直接在你现有 Chrome 里执行。</p>
-    <p><strong>支持 Windows 和 Linux 吗？</strong><br>尚未验证。扩展、宿主和服务端按 macOS / Windows / Linux 桌面版 Chrome 设计，目前只实测了 macOS。</p>
+    <p><strong>支持 Windows 和 Linux 吗？</strong><br>Windows 已实测，可选的桌面控制需要另装一个 npm 组件。Linux 有对应版本但尚未验证，也不支持桌面控制。</p>
+    <p><strong>它能控制电脑上的其他应用吗？</strong><br>不能。桌面控制是可选功能，默认关闭，只能操作 Chrome：工具栏、插件弹窗，以及「另存为」「打开」对话框。</p>
     <p><strong>怎么卸载？</strong><br>先运行 <code>xtaff-browser-host --uninstall</code>，再运行 <code>npm uninstall --global @xtaff/browser-mcp</code>，最后在 Chrome 里移除扩展。</p>
   </div>
 
