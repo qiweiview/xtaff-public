@@ -19,7 +19,7 @@
     <main><article class="card">
       <p><a href="./">Xtaff home</a> / Xtaff Browser</p>
       <h1>Xtaff Browser Privacy Policy</h1>
-      <p class="muted">Last updated: 2026-12-18 · Operated by 熙宇科技</p>
+      <p class="muted">Last updated: 2026-12-19 · Operated by 熙宇科技</p>
       <p>Xtaff Browser is a Chrome extension that connects a local AI assistant to a browser through a local MCP host. An optional, off-by-default desktop control feature runs in companion software on the same computer. This policy applies to the extension and that local companion software, not the separate <a href="privacy.html">Xtaff Gmail connector</a>.</p>
 
       <h2>Data processed and why</h2>
@@ -33,6 +33,7 @@
       <h2>Storage and controls</h2>
       <p>Site approvals, authorization mode, screenshot masking preference, stop state, site playbooks, and teaching-recording drafts are stored locally in Chrome. Playbooks contain site-specific knowledge and may be shared with connected local assistants on request. Agent-saved playbooks are sanitized and become active immediately; teaching recordings generate drafts for the user to review and publish. Sanitization may not remove all sensitive information. Temporary browser diagnostic records are held in memory and released when the corresponding tab is closed; certain authorization changes clear them sooner. The assistant or its provider may keep its own records under its own settings and policies.</p>
       <p>When the assistant saves a site session at the user's request, the extension stores that site's cookies, related sign-in domains' cookies and page local storage in Chrome so the sign-in can be restored later. While a saved session is active, later cookie changes for the tracked domains are merged into it. These credentials are not included in tool results. To match a download started in a controlled tab, the extension also checks recent Chrome download records, and returns the matched file's path to the local host.</p>
+      <p>In version 0.9.2 and later, when a page asks for a file through the browser's file picker and the assistant supplies it directly, the extension writes a copy of the file into that website's own browser storage so the page can read it. Copies that were not delivered are removed when the attempt ends, if the page is still available. Delivered copies older than 24 hours are removed the next time this feature is used on the same website. Clearing the website's data in Chrome also removes them; removing the extension does not.</p>
       <p>Once an hour the extension checks tabs in Xtaff tab groups and closes those unused for more than 48 hours. It keeps a local record of the last 20 checks, including the titles and site origins of the tabs it closed, but not their full addresses. This record is not sent to the assistant.</p>
       <p>Users can revoke approved sites, disable full authorization, change password-input screenshot masking, stop or resume control in the extension popup, and remove a tab from the Xtaff group. Users can review, publish drafts, copy or delete playbooks, and delete saved site sessions, through the extension options page. Removing the extension clears its local extension storage.</p>
 
@@ -53,7 +54,7 @@
       <hr />
       <div lang="zh-CN">
         <h1>Xtaff Browser 隐私政策</h1>
-        <p class="muted">更新日期：2026-12-18 · 运营方：熙宇科技</p>
+        <p class="muted">更新日期：2026-12-19 · 运营方：熙宇科技</p>
         <p>Xtaff Browser 是通过本机 MCP 宿主连接 AI 助手与 Chrome 的浏览器扩展。可选的桌面控制功能由同一台电脑上的配套软件提供，默认关闭。本政策适用于该扩展和这些本机配套软件；<a href="privacy.html">Gmail 连接器隐私政策</a>另行说明。</p>
         <h2>处理的数据和用途</h2>
         <p>为执行用户提出的浏览器任务，扩展可能处理标签标识、网址和来源，网页文字、结构、表单信息及截图，以及控制台消息、网络路径或状态和弹窗等诊断信息。网页可能包含个人或敏感信息。助手请求时，扩展也可以操作网页或处理文件。</p>
@@ -64,6 +65,7 @@
         <h2>存储与控制</h2>
         <p>站点授权、授权模式、截图遮罩设置、停止状态、站点秘籍及示教录制草稿保存在 Chrome 本地。站点秘籍包含站点操作经验，可应请求提供给已连接的本机助手。助手保存的秘籍经清理后立即生效；示教录制生成的草稿由用户查看并发布。清理可能无法移除所有敏感信息。临时浏览器诊断记录保存在内存中，相关标签关闭时释放；某些授权变更会提前清除记录。助手或其服务商可能依据各自的设置和政策保留记录。</p>
         <p>助手按用户要求保存站点会话时，扩展会把该站点及相关登录域名的 Cookie 和网页本地存储保存在 Chrome 中，以便之后恢复登录。会话处于使用状态时，相关域名后续的 Cookie 变化会合并进去。这些凭据不会出现在工具返回结果中。为匹配受控标签中开始的下载，扩展还会查看近期的 Chrome 下载记录，并把匹配到的文件路径返回给本机宿主。</p>
+        <p>在 0.9.2 及以上版本中，网页通过浏览器的文件选择功能索取文件、并由助手直接提供时，扩展会把文件副本写入该网站自己的浏览器存储，供网页读取。未交付的副本会在本次操作结束时删除，前提是网页仍然可用。已交付的副本超过 24 小时后，会在下次于同一网站使用该功能时清理。在 Chrome 中清除该网站的数据也会删除副本；移除扩展不会删除。</p>
         <p>扩展每小时检查一次 Xtaff 标签组中的标签，并关闭超过 48 小时未使用的标签。扩展在本机保留最近 20 次检查的记录，其中包括被关闭标签的标题和站点来源，不包括完整网址。该记录不会发送给助手。</p>
         <p>用户可在扩展弹窗撤销站点授权、关闭全授权、调整密码输入框的截图遮罩、停止或恢复控制，也可以将标签移出 Xtaff 组。用户可在扩展选项页查看、发布草稿、复制或删除站点秘籍，也可以删除已保存的站点会话。移除扩展会清除扩展的本地存储。</p>
         <h2>可选桌面控制与 PDF 文件（0.9.1 及以上版本）</h2>
