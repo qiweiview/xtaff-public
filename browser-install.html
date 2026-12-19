@@ -17,6 +17,7 @@
     main { max-width: 860px; margin: auto; padding: 36px 24px 80px; } a { color: #255d47; text-underline-offset: 3px; }
     h1 { font-size: clamp(32px, 6vw, 48px); line-height: 1.1; } h2 { margin-top: 40px; } p, li { max-width: 760px; }
     code, pre { font-family: ui-monospace, monospace; } pre { white-space: pre-wrap; overflow-wrap: anywhere; background: #e5ede0; padding: 16px; border-radius: 8px; }
+    table { border-collapse: collapse; width: 100%; } th, td { border-bottom: 1px solid var(--line); padding: 8px 12px 8px 0; text-align: left; vertical-align: top; }
     .button { display: inline-block; background: #173e32; color: white; padding: 12px 18px; border-radius: 8px; text-decoration: none; }
     .note { border-left: 4px solid #8eac59; padding-left: 16px; color: var(--muted); } hr { border: 0; border-top: 1px solid var(--line); margin: 48px 0; }
   </style>
@@ -28,7 +29,7 @@
   <p>The local host connects the Xtaff Browser extension to an AI assistant using MCP. The extension and host run on your computer. Your assistant may send data it receives to its configured model provider.</p>
   <p><a class="button" href="https://chromewebstore.google.com/detail/ojklapkgpijghmlifajbmldghnhmejfh">Get Xtaff Browser from the Chrome Web Store</a></p>
   <p><a href="https://www.npmjs.com/package/@xtaff/browser-mcp">View @xtaff/browser-mcp on npm</a></p>
-  <p class="note">Requires desktop Chrome 125+ and Node.js 22+. macOS has been tested; Linux and Windows have not yet been verified.</p>
+  <p class="note">Requires desktop Chrome 125+ and Node.js 22+. macOS and Windows have been tested; Linux has not yet been verified.</p>
   <h2>Setup</h2>
   <ol>
     <li>Install the Xtaff Browser extension from the <a href="https://chromewebstore.google.com/detail/ojklapkgpijghmlifajbmldghnhmejfh">Chrome Web Store</a>.</li>
@@ -43,12 +44,62 @@ xtaff-browser-host</pre>
   <pre>[mcp_servers.xtaff-browser]
 command = "/absolute/path/to/xtaff-browser-mcp"</pre>
   <p>For Claude Code, run <code>claude mcp add --scope user --transport stdio xtaff-browser -- /absolute/path/to/xtaff-browser-mcp</code>.</p>
-  <p>To uninstall, run <code>xtaff-browser-host --uninstall</code> followed by <code>npm uninstall --global @xtaff/browser-mcp</code>. See the <a href="browser-privacy.html">privacy policy</a> for data handling and controls.</p>
+  <h2>Update from an earlier version</h2>
+  <p>Chrome updates the extension on its own schedule. To update it now, turn on Developer mode at <code>chrome://extensions</code> and choose Update. Then update the local host and restart Chrome and your MCP client:</p>
+  <pre>npm install --global @xtaff/browser-mcp@latest
+xtaff-browser-host</pre>
+  <p>Saving pages as PDF and desktop control need version 0.9.1 or later of both the extension and the local host.</p>
+
+  <h2 id="desktop-control">Optional: desktop control</h2>
+  <p>Skip this section if you only work with web pages. Desktop control lets the agent use the Chrome toolbar, extension popups, and Save and Open dialogs. It is off by default and can operate only Chrome.</p>
+  <table>
+    <thead><tr><th>System</th><th>Requirement</th><th>Extra install</th></tr></thead>
+    <tbody>
+      <tr><td>macOS</td><td>macOS 14+ on Apple silicon</td><td>None</td></tr>
+      <tr><td>Windows</td><td>Windows 10 (build 19041) or later, 64-bit</td><td>A separate npm package</td></tr>
+      <tr><td>Intel Mac, Linux</td><td>Not supported; browser tools only</td><td>—</td></tr>
+    </tbody>
+  </table>
+  <ol>
+    <li>On Windows, install both packages at the same version, then register the host:
+      <pre>npm install --global @xtaff/browser-mcp@latest @xtaff/browser-native-win32-x64@latest
+xtaff-browser-host</pre>
+      The Windows component is not code-signed. If your company blocks unsigned programs, ask IT to allow it by file hash; the hashes are in <code>SHA256SUMS.txt</code> inside the package.</li>
+    <li>Open the extension popup, choose 管理面板 (management panel), then the 桌面引擎 (Desktop engine) tab. The panel is in Chinese.</li>
+    <li>On macOS, follow 首次设置 (first-time setup) to grant permissions to Xtaff Browser Native. Accessibility is required; screen recording is only for window images. If macOS asks which apps it may control, choose only Google Chrome. Windows needs no system permission.</li>
+    <li>Turn on 共享配置 (shared settings). Then choose how much to allow:
+      <ul>
+        <li><strong>Only save downloads automatically:</strong> set 自动保存下载目录 (download folder).</li>
+        <li><strong>Use the toolbar, popups and Open dialogs:</strong> turn on 允许 Agent 操作 Chrome 窗口 (let the agent operate Chrome windows). The agent can then see whole Chrome windows, including the titles of tabs and the visible content of pages you did not approve.</li>
+      </ul></li>
+    <li>Some steps, such as opening an extension popup from the toolbar, also need 允许前台激活与系统输入 (system input) under 高级设置 (advanced settings). It lets the agent bring Chrome to the front and send real mouse and keyboard input, so leave it off unless you need it.</li>
+  </ol>
+  <p>Run <code>xtaff-browser-mcp computer setup</code> in a terminal to check the component and permissions. On Windows, <code>Signature: NONE</code> is expected. To stop desktop actions at once, use 急停 (emergency stop) in the same tab.</p>
+
+  <h2>Uninstall</h2>
+  <p>To uninstall, run <code>xtaff-browser-host --uninstall</code> followed by <code>npm uninstall --global @xtaff/browser-mcp</code>. If you installed the Windows component, also run <code>npm uninstall --global @xtaff/browser-native-win32-x64</code>. Then remove the extension from Chrome. Desktop settings in <code>~/.xtaff-browser</code> and macOS permissions are not removed automatically. See the <a href="browser-privacy.html">privacy policy</a> for data handling and controls.</p>
   <hr>
   <div lang="zh-CN">
     <h2>中文安装说明</h2>
-    <p>Xtaff Browser 通过本机宿主连接浏览器和 MCP 助手。需要桌面版 Chrome 125+ 与 Node.js 22+。macOS 已验证；Linux 和 Windows 尚未验证。</p>
+    <p>Xtaff Browser 通过本机宿主连接浏览器和 MCP 助手。需要桌面版 Chrome 125+ 与 Node.js 22+。macOS 和 Windows 已实测；Linux 尚未验证。</p>
     <ol><li>从 <a href="https://chromewebstore.google.com/detail/ojklapkgpijghmlifajbmldghnhmejfh">Chrome 网上应用店</a>安装 Xtaff Browser 扩展。</li><li>运行上方 npm 安装和注册命令；Node、npm 全局目录或安装包位置改变后需重新注册。</li><li>在 MCP 客户端中配置 <code>xtaff-browser-mcp</code> 的绝对路径；Codex 和 Claude Code 示例见上方。</li><li>重启 MCP 客户端，要求助手使用 Xtaff Browser，并在扩展弹窗批准需要访问的网站。</li></ol>
-    <p>卸载时先运行 <code>xtaff-browser-host --uninstall</code>，再运行 <code>npm uninstall --global @xtaff/browser-mcp</code>。助手可能将扩展返回的数据发送给其配置的模型服务；详见<a href="browser-privacy.html">隐私政策</a>。</p>
+    <h3>从旧版本更新</h3>
+    <p>扩展由 Chrome 自动更新；想立即更新，可在 <code>chrome://extensions</code> 打开「开发者模式」后点「更新」。然后运行 <code>npm install --global @xtaff/browser-mcp@latest</code> 和 <code>xtaff-browser-host</code>，再重启 Chrome 和 MCP 客户端。网页存为 PDF 和桌面控制需要扩展与本机宿主都在 0.9.1 或以上。</p>
+    <h3 id="desktop-control-zh">可选：桌面控制</h3>
+    <p>只用网页时不需要这一节。桌面控制让 Agent 使用 Chrome 工具栏、插件弹窗，以及「另存为」「打开」对话框。默认关闭，只能操作 Chrome。</p>
+    <p>支持 Apple 芯片的 macOS 14+，以及 64 位 Windows 10（Build 19041）及以上。Intel Mac 和 Linux 只能用网页功能。</p>
+    <ol>
+      <li>Windows 需要另装组件，两个包保持同一版本：
+        <pre>npm install --global @xtaff/browser-mcp@latest @xtaff/browser-native-win32-x64@latest
+xtaff-browser-host</pre>
+        这个组件没有代码签名。公司禁止运行未签名程序时，请 IT 按文件哈希放行，哈希在包内的 <code>SHA256SUMS.txt</code>。</li>
+      <li>从扩展弹窗打开「管理面板」，进入「桌面引擎」。</li>
+      <li>macOS 按「首次设置」给 Xtaff Browser Native 授权：辅助功能必须开启，录屏只用于窗口截图。系统询问可控制的应用范围时，只选 Google Chrome。Windows 不需要系统授权。</li>
+      <li>打开「共享配置」，再选择允许的范围：只想自动保存下载，设置「自动保存下载目录」即可；要操作工具栏、插件弹窗和「打开」对话框，打开「允许 Agent 操作 Chrome 窗口」。打开后 Agent 能看到整个 Chrome 窗口，包括未授权标签页的标题和当前画面。</li>
+      <li>从工具栏打开插件弹窗等操作，还需要在「高级设置」里打开「允许前台激活与系统输入」。它会让 Agent 把 Chrome 切到前台并发送真实的键鼠输入，不需要时保持关闭。</li>
+    </ol>
+    <p>在终端运行 <code>xtaff-browser-mcp computer setup</code> 可以检查组件和权限；Windows 上显示 <code>Signature: NONE</code> 是正常的。需要立即停下桌面操作时，点同一页的「急停」。</p>
+    <h3>卸载</h3>
+    <p>卸载时先运行 <code>xtaff-browser-host --uninstall</code>，再运行 <code>npm uninstall --global @xtaff/browser-mcp</code>；装过 Windows 组件的，再运行 <code>npm uninstall --global @xtaff/browser-native-win32-x64</code>，最后在 Chrome 里移除扩展。<code>~/.xtaff-browser</code> 里的桌面设置和 macOS 系统权限不会自动清除。助手可能将扩展返回的数据发送给其配置的模型服务；详见<a href="browser-privacy.html">隐私政策</a>。</p>
   </div>
 </main></body></html>
